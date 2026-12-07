@@ -1,6 +1,7 @@
 # Freight Reroute Agent (`freight-reroute-agent`)
 
-[![CI Tests](https://img.shields.io/badge/tests-100%20passed-brightgreen.svg)](tests/)
+[![CI](https://github.com/singhalkapil/freight-reroute-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/singhalkapil/freight-reroute-agent/actions/workflows/ci.yml)
+[![CI Tests](https://img.shields.io/badge/tests-119%20passed-brightgreen.svg)](tests/)
 [![Python Version](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
 [![Code Style](https://img.shields.io/badge/code%20style-ruff-000000.svg)](pyproject.toml)
 [![Architecture](https://img.shields.io/badge/orchestration-LangGraph%20HITL-blueviolet.svg)](src/freight_agent/graph/)
@@ -10,6 +11,22 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Executive Summary:** Autonomous agent system reducing intermodal freight demurrage by **$253k+ (83.2% net cost savings)** across 30 benchmark shipping corridors. Replaces error-prone LLM tool-calling loops with a deterministic, sub-20ms **LangGraph state machine**, Shapely GIS spatial computing, an auditable **Human-in-the-Loop financial approval gate**, unstructured **BOL & dispatch email ingestion**, and audit-ready **executive incident briefs**.
+
+## ⚡ 60-Second Zero-Key Demo
+
+Simulate a live hurricane disruption, Shapely detour solver, and ANSI X12 EDI 204 generation offline with **zero API keys**:
+
+```bash
+make demo   # or: python demo_offline.py
+```
+
+```text
+[NODE] inspect_manifest     -> Validated shipment SHP-OFFLINE-DEMO [DemurrageRate=$8,500.00/day]
+[NODE] detect_bottlenecks   -> Detected 1 active corridor disruption: CRITICAL Hurricane Warning
+[NODE] calculate_alternatives -> Selected BARGE (Cost: +$1,315.17, Transit: 54.0h)
+[NODE] generate_advisory    -> Created audit-ready incident brief (DemurrageSaved=$17,000.00)
+[NODE] dispatch_tender      -> Generated EDI 204 booking tender [Mode=BARGE, Segments=12]
+```
 
 Autonomous enterprise agentic system that continuously monitors intermodal freight shipping corridors, detects meteorological bottlenecks using National Weather Service (NOAA NWS) GIS polygons, calculates contractual SLA delays and demurrage penalties, deterministically solves alternative intermodal detours (ROAD, RAIL, BARGE) via OpenStreetMap/Overpass, enforces an auditable **Human-in-the-Loop (HITL)** financial governance gate, and generates compliant synthetic **ANSI X12 EDI 204 Motor Carrier Load Tender** booking payloads alongside plain-language **Driver Advisories & Executive Incident Briefs**.
 

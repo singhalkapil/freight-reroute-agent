@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from freight_agent.models.domain import AlertSeverity
 from freight_agent.parser.manifest_parser import UnstructuredManifestParser
 

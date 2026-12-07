@@ -11,7 +11,7 @@ Implements mathematical and regulatory invariants under 49 CFR § 395:
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import List, Optional
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from freight_agent.models.domain import RerouteAlternative, ShipmentManifest, TransportMode
@@ -45,7 +45,7 @@ class ConstraintValidationResult(BaseModel):
     requires_team_drivers: bool = Field(default=False)
     mandatory_rest_stops_hours: float = Field(default=0.0)
     total_effective_transit_hours: float = Field(default=0.0)
-    violations: List[ConstraintViolation] = Field(default_factory=list)
+    violations: list[ConstraintViolation] = Field(default_factory=list)
     compliance_score: float = Field(
         default=1.0,
         ge=0.0,
